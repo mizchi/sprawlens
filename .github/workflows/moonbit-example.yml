@@ -1,0 +1,29 @@
+name: MoonBit example
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - examples/moonbit-sample/**
+      - .github/workflows/moonbit-example.yml
+  pull_request:
+    paths:
+      - examples/moonbit-sample/**
+      - .github/workflows/moonbit-example.yml
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/moonbit-sample
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon check --target native --deny-warn
+      - run: moon test --target native
+      - run: moon build --target native --release
+      - run: moon run --target native app
