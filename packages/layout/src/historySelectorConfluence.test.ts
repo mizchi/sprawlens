@@ -39,23 +39,14 @@ describe("history-dependent finite selector confluence", () => {
   });
 
   it.each(fixture.selectorCases)("selects: $name", ({ editA, editB, previous, expected }) => {
-    const selected = selectHistoryCandidate(
-      { editA, editB },
-      previous ? "right" : "left",
-    );
+    const selected = selectHistoryCandidate({ editA, editB }, previous ? "right" : "left");
     expect(sideToBool(selected.id)).toBe(expected);
   });
 
   it(fixture.pathCase.name, () => {
     const base = createHistorySelectorState();
-    const ab = applyHistorySelectorEdit(
-      applyHistorySelectorEdit(base, "enableA"),
-      "enableB",
-    );
-    const ba = applyHistorySelectorEdit(
-      applyHistorySelectorEdit(base, "enableB"),
-      "enableA",
-    );
+    const ab = applyHistorySelectorEdit(applyHistorySelectorEdit(base, "enableA"), "enableB");
+    const ba = applyHistorySelectorEdit(applyHistorySelectorEdit(base, "enableB"), "enableA");
 
     expect(ab.input).toEqual({
       editA: fixture.pathCase.expectedInputA,
